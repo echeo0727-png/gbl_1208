@@ -15,7 +15,7 @@ export function text(tag, value, className) {
 
 export function page(life, chapter, title) {
   $('protagonist').textContent = life.name ? life.name + ' · ' : '';
-  document.querySelector('.page').classList.remove('planning');
+  document.querySelector('.page').classList.remove('planning', 'start');
   $('chapter').textContent = life.debugStage ? '디버그 · ' + chapter : chapter;
   $('heading').textContent = title;
   $('year').textContent = life.year;

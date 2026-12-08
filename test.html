@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>플레이어 캐릭터 시안 비교 · 생의 갈피</title>
+  <style>
+    :root {
+      --paper: #f6f2e8;
+      --ink: #203e34;
+      --muted: #565e4e;
+      --gold: #ceaa67;
+      --rust: #8f3b2e;
+      --serif: "Iowan Old Style", "AppleMyungjo", "Batang", "Noto Serif CJK KR", serif;
+      --sans: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .wrap {
+      width: min(1120px, 92%);
+      margin-inline: auto;
+      padding-block: 24px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--muted);
+    }
+    .kicker {
+      margin: 0 0 6px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.3;
+      letter-spacing: -0.04em;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      min-height: 48px;
+      padding: 10px 40px 10px 16px;
+      border: 1px solid var(--muted);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 16px;
+      text-align: left;
+      position: relative;
+      cursor: pointer;
+    }
+    button::after {
+      content: '→';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    button.primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    button.primary::after {
+      color: var(--gold);
+    }
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .lead {
+      margin: 18px 0 24px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .card {
+      border: 1px solid var(--muted);
+      background: var(--paper);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 8px;
+    }
+    .card-tag {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--rust);
+      font-weight: 700;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--muted);
+    }
+    .card p {
+      margin: 0;
+      font-size: 16px;
+    }
+    .card .meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="kicker">디자인 규칙 시안 · 이미지 파일 미사용</p>
+        <h1>플레이어 캐릭터 3안 비교</h1>
+      </div>
+      <div class="controls" role="group" aria-label="주인공 전환">
+        <button type="button" id="btn-gagyeong" class="primary">가경이 보기</button>
+        <button type="button" id="btn-taeung">태웅이 보기</button>
+      </div>
+    </header>
+    <p class="lead">사용 색 5가지(#f6f2e8, #203e34, #565e4e, #ceaa67, #8f3b2e) · 3단계 글자 크기(30~32px / 16px / 13px) · 3색 목판화풍 도형</p>
+
+    <section class="grid" aria-label="캐릭터 시안 목록">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">1안 · 목판화 반신상</h2>
+          <span class="card-tag">초상형</span>
+        </div>
+        <canvas id="draft1" width="480" height="600" aria-label="시안 1 목판화 반신상"></canvas>
+        <p>어두운 청록 바탕 위에 굵은 판화 선과 빗금으로 인물의 옷깃과 표정 윤곽을 새긴 시안이다.</p>
+        <p class="meta">어울리는 자리 · 왼쪽 세월 표지 또는 전기 첫머리</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">2안 · 논두렁 전신 실루엣</h2>
+          <span class="card-tag">서사형</span>
+        </div>
+        <canvas id="draft2" width="480" height="600" aria-label="시안 2 논두렁 전신 실루엣"></canvas>
+        <p>한지 바탕 위 단순한 기하 도형으로 전신 복식과 소지품(공책·보따리)을 세워 시대 이동감을 드러낸다.</p>
+        <p class="meta">어울리는 자리 · 출생·피란·노년 등 장면 전환 삽화</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">3안 · 장서표 원형 인장</h2>
+          <span class="card-tag">상징형</span>
+        </div>
+        <canvas id="draft3" width="480" height="600" aria-label="시안 3 장서표 원형 인장"></canvas>
+        <p>책표지 문장처럼 원형 테두리 안에 옆모습과 벼 이삭, 붉은 낙관을 묶어 작은 크기에서도 알아보기 쉽다.</p>
+        <p class="meta">어울리는 자리 · 상단 띠·장 표제·모바일 축소 표지</p>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const C = {
+      paper: '#f6f2e8',
+      ink: '#203e34',
+      muted: '#565e4e',
+      gold: '#ceaa67',
+      rust: '#8f3b2e'
+    };
+
+    let currentHero = 'gagyeong';
+
+    function poly(ctx, pts, fill, stroke, width = 2) {
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      if (fill) {
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+    }
+
+    function circle(ctx, x, y, r, fill, stroke, width = 2) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+    }
+
+    // 1안: 목판화 반신상
+    function drawDraft1(hero) {
+      const canvas = document.getElementById('draft1');
+      const ctx = canvas.getContext('2d');
+      const W = 480, H = 600;
+      ctx.fillStyle = C.ink;
+      ctx.fillRect(0, 0, W, H);
+
+      // 판화 테두리와 배경 빗금
+      ctx.strokeStyle = C.gold;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(18, 18, W - 36, H - 36);
+      ctx.lineWidth = 1;
+      for (let y = 44; y < H - 40; y += 14) {
+        ctx.beginPath();
+        ctx.moveTo(32, y);
+        ctx.lineTo(W - 32, y);
+        ctx.strokeStyle = y % 28 === 0 ? C.gold : C.muted;
+        ctx.stroke();
+      }
+
+      // 후광 반원
+      circle(ctx, 240, 210, 118, C.ink, C.gold, 2.5);
+      circle(ctx, 240, 210, 102, null, C.gold, 1);
+
+      // 몸통과 한복 저고리/두루마기
+      poly(ctx, [[92, 582], [116, 376], [190, 326], [290, 326], [364, 376], [388, 582]], C.paper, C.gold, 3);
+      // 동정과 깃
+      poly(ctx, [[190, 326], [240, 412], [290, 326], [268, 326], [240, 384], [212, 326]], C.ink, C.gold, 2);
+      // 옷고름 또는 조끼 강조
+      if (hero === 'gagyeong') {
+        poly(ctx, [[242, 398], [294, 418], [286, 434], [238, 412]], C.rust, C.ink, 1.5);
+        poly(ctx, [[246, 412], [266, 512], [246, 518], [234, 418]], C.rust, C.ink, 1.5);
+      } else {
+        poly(ctx, [[156, 350], [212, 326], [240, 412], [268, 326], [324, 350], [312, 582], [168, 582]], C.muted, C.gold, 2);
+        poly(ctx, [[212, 326], [240, 405], [268, 326]], C.paper, C.gold, 2);
+      }
+
+      // 목과 얼굴
+      poly(ctx, [[216, 286], [264, 286], [268, 338], [212, 338]], C.paper, C.ink, 2);
+      circle(ctx, 240, 224, 62, C.paper, C.ink, 3);
+
+      // 머리 모양
+      if (hero === 'gagyeong') {
+        ctx.beginPath();
+        ctx.arc(240, 214, 64, Math.PI * 0.92, Math.PI * 2.08);
+        ctx.closePath();
+        ctx.fillStyle = C.ink;
+        ctx.fill();
+        ctx.strokeStyle = C.gold;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // 땋은 머리와 댕기
+        poly(ctx, [[178, 250], [194, 250], [188, 366], [170, 360]], C.ink, C.gold, 2);
+        poly(ctx, [[170, 360], [188, 366], [184, 396], [164, 390]], C.rust, C.gold, 1.5);
+      } else {
+        ctx.beginPath();
+        ctx.arc(240, 208, 65, Math.PI * 0.96, Math.PI * 2.04);
+        ctx.lineTo(298, 198);
+        ctx.lineTo(240, 182);
+        ctx.lineTo(182, 198);
+        ctx.closePath();
+        ctx.fillStyle = C.ink;
+        ctx.fill();
+        ctx.strokeStyle = C.gold;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // 절제된 눈썹과 눈
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 2.4;
+      for (const sx of [-20, 20]) {
+        ctx.beginPath();
+        ctx.moveTo(240 + sx - 10, 216);
+        ctx.lineTo(240 + sx + 10, 216);
+        ctx.stroke();
+        circle(ctx, 240 + sx, 228, 3.2, C.ink);
+      }
+      ctx.beginPath();
+      ctx.moveTo(232, 254);
+      ctx.lineTo(248, 254);
+      ctx.stroke();
+
+      // 손에 든 공책
+      poly(ctx, [[290, 446], [358, 434], [370, 526], [302, 538]], C.gold, C.ink, 2.5);
+      ctx.beginPath();
+      ctx.moveTo(312, 466);
+      ctx.lineTo(346, 460);
+      ctx.moveTo(315, 486);
+      ctx.lineTo(349, 480);
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // 2안: 논두렁 전신 실루엣
+    function drawDraft2(hero) {
+      const canvas = document.getElementById('draft2');
+      const ctx = canvas.getContext('2d');
+      const W = 480, H = 600;
+      ctx.fillStyle = C.paper;
+      ctx.fillRect(0, 0, W, H);
+
+      // 해와 산 능선
+      circle(ctx, 354, 118, 40, C.gold);
+      poly(ctx, [[0, 320], [110, 246], [210, 286], [340, 232], [480, 294], [480, 400], [0, 400]], C.muted);
+      poly(ctx, [[0, 395], [480, 375], [480, 600], [0, 600]], C.ink);
+
+      // 논두렁 선
+      ctx.strokeStyle = C.gold;
+      ctx.lineWidth = 1.6;
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, 415 + i * 32);
+        ctx.quadraticCurveTo(240, 390 + i * 34, 480, 420 + i * 30);
+        ctx.stroke();
+      }
+
+      // 그림자
+      ctx.fillStyle = C.muted;
+      ctx.beginPath();
+      ctx.ellipse(240, 492, 66, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 전신 복식
+      if (hero === 'gagyeong') {
+        // 치마
+        poly(ctx, [[192, 282], [288, 282], [326, 476], [154, 476]], C.ink, C.gold, 2.5);
+        // 저고리
+        poly(ctx, [[184, 212], [296, 212], [298, 290], [182, 290]], C.paper, C.ink, 2.5);
+        // 소매
+        poly(ctx, [[184, 212], [148, 306], [176, 316], [200, 250]], C.paper, C.ink, 2);
+        poly(ctx, [[296, 212], [332, 306], [304, 316], [280, 250]], C.paper, C.ink, 2);
+        // 고름
+        poly(ctx, [[242, 254], [268, 268], [262, 356], [244, 352]], C.rust, C.ink, 1.5);
+      } else {
+        // 바지와 버선발
+        poly(ctx, [[196, 344], [234, 344], [228, 480], [192, 480]], C.muted, C.ink, 2);
+        poly(ctx, [[246, 344], [284, 344], [288, 480], [252, 480]], C.muted, C.ink, 2);
+        // 두루마기/저고리
+        poly(ctx, [[184, 212], [296, 212], [306, 366], [174, 366]], C.ink, C.gold, 2.5);
+        poly(ctx, [[216, 212], [240, 272], [264, 212]], C.paper, C.gold, 2);
+        // 소매
+        poly(ctx, [[184, 212], [148, 312], [178, 320], [200, 248]], C.ink, C.gold, 2);
+        poly(ctx, [[296, 212], [332, 312], [302, 320], [280, 248]], C.ink, C.gold, 2);
+      }
+
+      // 짚신
+      poly(ctx, [[188, 476], [226, 476], [224, 492], [184, 492]], C.gold, C.ink, 1.5);
+      poly(ctx, [[254, 476], [292, 476], [296, 492], [256, 492]], C.gold, C.ink, 1.5);
+
+      // 보따리(책 보자기)
+      circle(ctx, 152, 326, 22, C.gold, C.ink, 2);
+      poly(ctx, [[140, 308], [164, 308], [152, 294]], C.rust, C.ink, 1.5);
+
+      // 머리
+      circle(ctx, 240, 162, 42, C.paper, C.ink, 2.5);
+      if (hero === 'gagyeong') {
+        ctx.beginPath();
+        ctx.arc(240, 156, 44, Math.PI * 0.94, Math.PI * 2.06);
+        ctx.closePath();
+        ctx.fillStyle = C.ink;
+        ctx.fill();
+        poly(ctx, [[276, 178], [292, 184], [284, 250], [270, 244]], C.ink, C.gold, 1.5);
+        poly(ctx, [[270, 244], [284, 250], [280, 272], [266, 266]], C.rust);
+      } else {
+        ctx.beginPath();
+        ctx.arc(240, 152, 44, Math.PI * 0.96, Math.PI * 2.04);
+        ctx.closePath();
+        ctx.fillStyle = C.ink;
+        ctx.fill();
+      }
+      circle(ctx, 226, 166, 2.5, C.ink);
+      circle(ctx, 254, 166, 2.5, C.ink);
+    }
+
+    // 3안: 장서표 원형 인장
+    function drawDraft3(hero) {
+      const canvas = document.getElementById('draft3');
+      const ctx = canvas.getContext('2d');
+      const W = 480, H = 600;
+      ctx.fillStyle = C.paper;
+      ctx.fillRect(0, 0, W, H);
+
+      // 바깥 장서표 프레임
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(26, 26, W - 52, H - 52);
+      ctx.strokeStyle = C.gold;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+
+      // 중앙 메달리온
+      circle(ctx, 240, 270, 152, C.ink, C.gold, 3);
+      circle(ctx, 240, 270, 138, null, C.gold, 1.2);
+
+      // 메달리온 좌우 벼 이삭 도형
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(240 + dir * 108, 354);
+        ctx.quadraticCurveTo(240 + dir * 130, 270, 240 + dir * 94, 188);
+        ctx.strokeStyle = C.gold;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        for (let k = 0; k < 6; k++) {
+          const py = 205 + k * 24;
+          const px = 240 + dir * (98 + Math.sin(k * 0.5) * 14);
+          poly(ctx, [[px, py], [px + dir * 12, py - 8], [px + dir * 4, py + 8]], C.gold);
+        }
+      }
+
+      // 옆모습 흉상 문장
+      poly(ctx, [[168, 386], [190, 326], [290, 326], [312, 386]], C.paper, C.gold, 2);
+      poly(ctx, [[222, 326], [240, 368], [258, 326]], C.ink, C.gold, 1.5);
+      // 옆얼굴 실루엣
+      poly(ctx, [
+        [220, 294], [220, 262], [202, 232], [216, 194], [248, 182],
+        [278, 200], [282, 224], [294, 236], [282, 246], [280, 266], [262, 276], [262, 298]
+      ], C.paper, C.gold, 2);
+
+      // 머리칼과 장식
+      if (hero === 'gagyeong') {
+        poly(ctx, [[200, 236], [212, 192], [248, 178], [278, 198], [246, 208], [228, 240], [214, 294], [194, 286]], C.ink, C.gold, 1.8);
+        poly(ctx, [[194, 286], [214, 294], [206, 326], [186, 316]], C.rust, C.gold, 1.5);
+      } else {
+        poly(ctx, [[200, 234], [214, 190], [250, 178], [282, 198], [258, 204], [226, 212], [218, 246]], C.ink, C.gold, 1.8);
+      }
+
+      // 하단 연도와 붉은 낙관
+      ctx.fillStyle = C.ink;
+      ctx.font = 'bold 30px "AppleMyungjo", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('1908', 214, 502);
+
+      // 붉은 도장(낙관)
+      ctx.fillStyle = C.rust;
+      ctx.fillRect(284, 464, 52, 52);
+      ctx.strokeStyle = C.paper;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(290, 470, 40, 40);
+      ctx.fillStyle = C.paper;
+      ctx.font = 'bold 16px "AppleMyungjo", serif';
+      ctx.fillText(hero === 'gagyeong' ? '가경' : '태웅', 310, 496);
+    }
+
+    function renderAll(hero) {
+      currentHero = hero;
+      document.getElementById('btn-gagyeong').className = hero === 'gagyeong' ? 'primary' : '';
+      document.getElementById('btn-taeung').className = hero === 'taeung' ? 'primary' : '';
+      drawDraft1(hero);
+      drawDraft2(hero);
+      drawDraft3(hero);
+    }
+
+    document.getElementById('btn-gagyeong').onclick = () => renderAll('gagyeong');
+    document.getElementById('btn-taeung').onclick = () => renderAll('taeung');
+    renderAll('gagyeong');
+  </script>
+</body>
+</html>

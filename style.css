@@ -72,3 +72,16 @@ button small { display: block; color: var(--muted); line-height: 1.45; margin-to
 .planning .goal-progress { font-size: .9rem; color: var(--muted); }
 .planning button:disabled { color: var(--muted); border-style: dashed; cursor: default; }
 .planning button:disabled::after { content: ''; }
+
+.page.start { --sans: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.page.start .kicker { font: 700 13px/1.5 var(--sans); color: var(--muted); }
+.page.start h1 { font-size: clamp(30px, 3vw, 44px); }
+.page.start .passage { font-size: 17px; }
+.page.start blockquote { border-left: 2px solid var(--gold); color: var(--ink); }
+.page.start .context { font: 13px/1.65 var(--sans); color: var(--muted); border-left-color: var(--gold); margin-top: 20px; }
+.page.start .actions { border-top-color: var(--muted); }
+.page.start button { border-radius: 0; border-color: var(--muted); min-height: 48px; font-size: 16px; }
+.page.start button:hover { border-color: var(--ink); }
+.page.start button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.page.start button.primary:hover, .page.start button.primary::after { color: var(--gold); }
+.page.start button small { font: 13px/1.45 var(--sans); color: var(--muted); }
