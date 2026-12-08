@@ -1,3 +1,5 @@
+import { aging, birthYear } from './config.js';
+import { difficultyAt } from './stageData.js';
 import { stage } from './story.js';
 import { drawCover } from './cover.js';
 
@@ -14,14 +16,19 @@ export function text(tag, value, className) {
 export function page(life, chapter, title) {
   $('protagonist').textContent = life.name ? life.name + ' · ' : '';
   document.querySelector('.page').classList.remove('planning');
-  $('chapter').textContent = chapter;
+  $('chapter').textContent = life.debugStage ? '디버그 · ' + chapter : chapter;
   $('heading').textContent = title;
   $('year').textContent = life.year;
-  $('age').textContent = (life.year - 1908) + '세';
-  $('stage').textContent = stage(life.year);
-  $('marker').style.left = Math.min(100, (life.year - 1908) / 110 * 100) + '%';
+  $('age').textContent = (life.year - birthYear) + '세';
+  const difficulty = difficultyAt(life.year, life.liberated);
+  $('stage').textContent = stage(life.year) + ' · ' + (difficulty?.label ?? '에필로그');
+  $('marker').style.left = Math.min(100, (life.year - birthYear) / (aging.finalYear - birthYear) * 100) + '%';
   $('passage').replaceChildren();
   $('actions').replaceChildren();
+  if (life.debugStage) {
+    const h = life.household;
+    text('p', `테스트 직업 · ${life.occupation} ｜ 돈 ${h.cash}칸 · 쌀 ${life.rice}되 · 건강 ${life.health} · 문해력 ${h.literacy} · 순이 신뢰 ${life.relationships.suni.trust}`, 'context');
+  }
   drawCover(life.year);
 }
 

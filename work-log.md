@@ -119,3 +119,33 @@
 - 요청 요약: 승인된 난이도·목표 해금·2020년 상한·디버그 기준을 명세와 MVP 작업 목록에 반영.
 - 수정한 파일: spec.md, tasks.md, prompt.txt, work-log.md
 - 판단 근거: 실제 구현과 대조해 기존 완료 14건을 유지하고 새 시스템과 후속 서사 작업을 구분했다.
+
+## 2026-12-08 18:05 KST
+
+- 요청 요약: 장면별 파일을 정리하고 사망 즉시 전환 및 같은 주인공 재시작을 검증.
+- 수정한 파일: scenes/StartScene.js, scenes/PlayScene.js, scenes/ResultScene.js (기존 장면 파일 이름 변경), game.js, tasks.md, prompt.txt, work-log.md
+- 판단 근거: Phaser는 표지에 사용하므로 본문은 기존 HTML 장면으로 연결했고, Chrome 모바일·PC 화면 크기에서 두 주인공의 피란·노년 사망, 전기 기록, 재시작 초기화를 확인했다.
+
+## 2026-12-08 18:07 KST
+
+- 요청 요약: 기존 게임 데이터와 진행 규칙 분리 및 회귀 확인.
+- 수정한 파일: stageData.js, eventData.js, activityData.js, config.js, state.js, story.js, planning.js, view.js, scenes/ResultScene.js, scenes/planning.js, tasks.md, prompt.txt, work-log.md
+- 판단 근거: 기존 상태 형태를 보존해 분리 전후 생애 경로 110개와 생활 계획 상태 566개를 비교했다.
+
+## 2026-12-08 20:40 KST
+
+- 요청 요약: 첫 미완료 항목인 인물별 신뢰와 약속에 따른 지원 판정.
+- 수정한 파일: config.js, state.js, eventData.js, story.js, planning.js, scenes/PlayScene.js, scenes/planning.js, tasks.md, prompt.txt, work-log.md
+- 판단 근거: Node 네 경로와 Chrome 두 경로에서 순이의 보증 조건을 확인했다.
+
+## 2026-12-08 20:42 KST
+
+- 요청 요약: 난이도 세 구간과 광복 이후 에필로그 자동 연결.
+- 수정한 파일: stageData.js, state.js, eventData.js, story.js, scenes/PlayScene.js, view.js, tasks.md, prompt.txt, work-log.md
+- 판단 근거: 경계와 소식을 연도순으로 전달하고 동일 생애 상태 보존 및 두 주인공의 사망·전기 경로를 검증했다.
+
+## 2026-12-08 20:44 KST
+
+- 요청 요약: URL로 테스트 구간 네 곳에 직접 진입.
+- 수정한 파일: debugStart.js, game.js, scenes/PlayScene.js, view.js, tasks.md, prompt.txt, work-log.md
+- 판단 근거: 매번 독립된 생애에 구간 상태를 설정하고 Chrome으로 정상·오입력 주소와 디버그 재시작을 확인했다.
