@@ -1,4 +1,4 @@
-import { events, history, eventYears, eventVariants } from './eventData.js';
+import { events, history, eventSchedule, eventVariants } from './eventData.js';
 import { aging, birthYear } from './config.js';
 import { stageData } from './stageData.js';
 import { record } from './state.js';
@@ -32,9 +32,26 @@ export function stage(year) {
   return '노년기';
 }
 
-export function currentEvent(life) {
+function nextStep(life) {
+  return eventSchedule
+    .filter(entry => entry.year >= life.year && !life.seen.includes(entry.id) && (!entry.when || entry.when(life)))
+    .sort((a, b) => a.year - b.year || a.priority - b.priority)[0];
+}
+
+export function currentEventId(life) {
+  if (life.currentStep && events[life.currentStep]) return life.currentStep;
+  const step = nextStep(life);
+  if (step) {
+    const variant = eventVariants[step.id];
+    return String(variant ? variant(life) : step.id);
+  }
   const variant = eventVariants[life.year];
-  return events[variant ? variant(life) : life.year];
+  return String(variant ? variant(life) : life.year);
+}
+
+export function currentEvent(life) {
+  const event = events[currentEventId(life)];
+  return typeof event.story === 'function' ? { ...event, story: event.story(life) } : event;
 }
 
 export function availableChoices(life) {
@@ -42,28 +59,44 @@ export function availableChoices(life) {
 }
 
 export function decide(life, choice) {
+  const event = currentEventId(life);
+  const stepId = life.currentStep || event;
+  if (!life.seen.includes(stepId)) life.seen.push(stepId);
+  life.currentStep = '';
   life.rice += choice.rice || 0;
+  if (choice.cash) life.household.cash += choice.cash;
   if (choice.person) {
     const relation = life.relationships[choice.person];
     relation.trust = Math.max(0, relation.trust + choice.trust);
     if (choice.promise) relation[choice.promise] = true;
   }
   life.health += choice.health || 0;
-  record(life, choice.result);
-  if (life.year === 1950 && life.health <= 0) life.death = '피란 중 악화된 폐렴';
+  if (choice.schedule) life.scheduledFollowUp = choice.schedule;
+  if (choice.residence) life.residence = choice.residence;
+  if (choice.livingWith) life.livingWith = choice.livingWith;
+  const extra = choice.reaction ? choice.reaction(life) : '';
+  const resultText = extra ? choice.result + ' ' + extra : choice.result;
+  record(life, resultText, event, choice.id);
+  if (choice.death && life.health <= 0) life.death = choice.death;
+  else if (life.year === 1950 && life.health <= 0) life.death = '피란 중 악화된 폐렴';
+  return resultText;
 }
 
 export function advance(life) {
   if (life.death) return;
-  if (life.year === 1973) {
-    if (life.health >= aging.healthy) {
-      life.year = aging.finalYear;
-      life.death = '고령으로 인한 돌연사';
-    } else {
-      life.year = aging.baseYear + Math.max(0, life.health) * aging.yearsPerHealth;
-      life.death = '노년기에 앓은 병';
+  const next = nextStep(life);
+  if (!next) {
+    if (life.year === 1973) {
+      if (life.health >= aging.healthy) {
+        life.year = aging.finalYear;
+        life.death = '고령으로 인한 돌연사';
+      } else {
+        life.year = aging.baseYear + Math.max(0, life.health) * aging.yearsPerHealth;
+        life.death = '노년기에 앓은 병';
+      }
     }
     return;
   }
-  return passageOfTime(life, eventYears.find(year => year > life.year));
+  life.currentStep = next.id;
+  return passageOfTime(life, next.year);
 }

@@ -149,3 +149,39 @@
 - 요청 요약: URL로 테스트 구간 네 곳에 직접 진입.
 - 수정한 파일: debugStart.js, game.js, scenes/PlayScene.js, view.js, tasks.md, prompt.txt, work-log.md
 - 판단 근거: 매번 독립된 생애에 구간 상태를 설정하고 Chrome으로 정상·오입력 주소와 디버그 재시작을 확인했다.
+
+## 2026-12-08 20:45 KST
+
+- 요청 요약: 세 난이도 수치와 전략 비교 설계.
+- 수정한 파일: prompt.txt, work-log.md
+- 판단 근거: 동일 출발에서 기존 세 경로에 신규 식량 정산과 전시 행동을 적용해 비교했다.
+
+## 2026-12-08 21:16 KST
+
+- 요청 요약: 작업 규칙·문서·현재 소스 코드를 읽고 완료·진행 중·미완료 작업, 명세 일치 여부, 다음 작업을 정리.
+- 수정한 파일: prompt.txt, work-log.md
+- 판단 근거: 코드와 명세는 수정하지 않고, `spec.md`, `tasks.md`, `design.md`, 실제 모듈을 대조해 구현 현황과 차이를 확인했다.
+
+## 2026-12-08 21:18 KST
+
+- 요청 요약: 첫 미완료 작업인 서사 사건·선택 식별자의 생애 기록 저장 구현.
+- 수정한 파일: state.js, story.js, debugStart.js, prompt.txt, work-log.md
+- 판단 근거: 선택 직후 연도·문장과 함께 `event`, `choice`를 `life.records`에 기록해 Node에서 1937년 제출/반환 경로를 검증했고, Chrome 원격 디버깅 미연결로 Live Server 확인 전이라 `tasks.md` 체크는 보류했다.
+
+## 2026-12-08 21:19 KST
+
+- 요청 요약: 1929년 말 대서 목표 기간 말 결과 구분 및 약값 정산(완납·보증·미납)과 다음 대안 표시 구현.
+- 수정한 파일: planning.js, scenes/planning.js, prompt.txt, work-log.md
+- 판단 근거: 기간 말 목표 결과를 실제 행동(품삯 수령·준비만 마침·기회 놓침)에 따라 구분하고 1926·1929 정산 화면에 같은 문장과 다음 대안을 표시했으며, Node로 6개 경로를 검증했다(Live Server 확인 전이라 `tasks.md` 체크는 보류).
+
+## 2026-12-08 21:22 KST
+
+- 요청 요약: 첫 대서 품삯 기반 후속 의뢰, 직업·과거 약속·거주/동거 조건, 우선순위 사건 진행 구현.
+- 수정한 파일: state.js, eventData.js, planning.js, story.js, debugStart.js, scenes/PlayScene.js, prompt.txt, work-log.md
+- 판단 근거: `occupation`, `residence`, `livingWith`, `seen`, `scheduledFollowUp`과 `eventSchedule` 우선순위를 도입해 후속 의뢰·1937년 반응·1973년 노년 분기를 연결하고 Node 검증을 통과했다(Live Server 확인 전이라 `tasks.md` 체크는 보류).
+
+## 2026-12-08 21:25 KST
+
+- 요청 요약: 장수 경로 2020년·112세 상한 반영 및 광복 전 조기 사망 경로 연결.
+- 수정한 파일: config.js, eventData.js, story.js, debugStart.js, prompt.txt, work-log.md
+- 판단 근거: `aging.finalYear`를 2020으로 맞춰 결과·전기·진행 막대를 통일했고, 건강이 1 이하로 낮아진 판에서만 1924년 열병 사건을 열어 기존 기준 출발은 유지하면서 조기 사망과 생존 대안을 모두 검증했다(Live Server 확인 전이라 `tasks.md` 체크는 보류).

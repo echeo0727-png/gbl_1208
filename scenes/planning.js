@@ -7,6 +7,12 @@ function optionButton(option, select) {
   button(option.label, select, hint).disabled = Boolean(option.locked);
 }
 
+function nextBillAdvice(h) {
+  if (h.debt === 0) return '약값을 모두 털었다. 다음 계획에서는 남은 돈으로 가족의 양식을 사 둘 수 있다.';
+  if (h.guaranteed) return `순이가 ${h.debt}칸을 보증했다. 다음 계획에서 품삯을 모아 보증금을 갚을 수 있다.`;
+  return '당장 갚지 못해 외상으로 넘겼지만 연수의 치료는 이어졌다. 다음 계획에서 품삯을 모아 밀린 약값을 갚을 수 있다.';
+}
+
 export function showPlanning(life, news, next) {
   const chapter = periods[life.year];
   const period = beginPeriod(life.year);
@@ -42,15 +48,24 @@ export function showPlanning(life, news, next) {
         text('p', '약방에서 외상 장부를 펼쳤다. 연수의 약값을 어떻게 할까?');
         for (const bill of billOptions(life)) {
           optionButton(bill, () => {
-            finishPeriod(life, bill);
+            const { goalNote } = finishPeriod(life, bill);
             page(life, '생활 계획 · 정산', chapter.title);
             text('p', bill.label + ' · 남은 돈 ' + h.cash + '칸 · 남은 빚 ' + h.debt + '칸');
-            if (h.guaranteed) text('p', `순이가 ${h.debt}칸을 보증했다. 다음 품삯으로 갚을 수 있다.`);
+            text('p', nextBillAdvice(h));
+            if (goalNote) text('p', goalNote, 'context');
             button('다음 장 넘기기', next);
           });
         }
       } else {
-        button('다음 장 넘기기', () => { finishPeriod(life); next(); });
+        button('한 해 정산하기', () => {
+          const { debtNote, goalNote } = finishPeriod(life);
+          page(life, '생활 계획 · 정산', chapter.title);
+          text('p', '남은 돈 ' + h.cash + '칸 · 남은 쌀 ' + life.rice + '되 · 남은 빚 ' + h.debt + '칸');
+          if (debtNote) text('p', debtNote);
+          if (goalNote) text('p', goalNote, 'context');
+          if (!debtNote && !goalNote) text('p', '정해진 목표 없이 그해 살림을 갈무리했다.');
+          button('다음 장 넘기기', next);
+        });
       }
       return;
     }

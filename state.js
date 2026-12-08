@@ -7,11 +7,12 @@ export function newHousehold() {
 export function newLife(name = '') {
   return {
     name, year: birthYear, liberated: false, ...initialLife, household: newHousehold(),
+    occupation: '집안일', residence: '고향 초가', livingWith: '부모와 동생들',
     relationships: { suni: { trust: initialSuniTrust, promisedWork: false, promisedGuarantee: false } },
-    records: [], death: ''
+    records: [], seen: [], currentStep: '', scheduledFollowUp: '', death: ''
   };
 }
 
-export function record(life, text) {
-  life.records.push({ year: life.year, text });
+export function record(life, text, event, choice) {
+  life.records.push(event ? { year: life.year, event, choice, text } : { year: life.year, text });
 }

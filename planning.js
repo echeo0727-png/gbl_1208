@@ -14,10 +14,36 @@ export function changeGoal(life, goal) {
 }
 
 export function goalProgress(h) {
-  if (h.goal === 'care') return h.debt === 0 ? '약값을 모두 갚았다.' : '남은 빚 ' + h.debt + '칸';
+  if (h.goal === 'care') {
+    if (h.debt === 0) return '약값을 모두 갚았다.';
+    return (h.guaranteed ? '순이 보증 · ' : '') + '남은 빚 ' + h.debt + '칸';
+  }
   if (h.goal === 'letter') {
     if (h.wrote) return '첫 대서 품삯을 받았다.';
     return h.literacy >= study.requiredLiteracy ? '대서 준비를 마쳤다.' : '야학 ' + h.literacy + '/' + study.requiredLiteracy + '회';
+  }
+  return '';
+}
+
+export function goalOutcome(life) {
+  const h = life.household;
+  if (h.goal === 'care') {
+    if (h.debt === 0) return '약값을 모두 갚았다.';
+    if (h.guaranteed) return '순이가 보증한 빚 ' + h.debt + '칸이 남아 다음 기회에 갚아야 한다.';
+    return life.year === 1929
+      ? '끝내 다 갚지 못한 약값 ' + h.debt + '칸이 남았다.'
+      : '밀린 약값 ' + h.debt + '칸을 다음 시기로 미뤘다.';
+  }
+  if (h.goal === 'letter') {
+    if (h.wrote) return '첫 대서 품삯을 받았다.';
+    if (h.literacy >= study.requiredLiteracy) {
+      return life.year === 1929
+        ? '글을 배워 준비했으나 첫 대서 일감은 넘겼다.'
+        : '대서 준비를 마쳤다.';
+    }
+    return life.year === 1929
+      ? '공부를 채우지 못해 첫 대서 기회를 놓쳤다.'
+      : '야학 ' + h.literacy + '/' + study.requiredLiteracy + '회를 마쳤다.';
   }
   return '';
 }
@@ -35,6 +61,7 @@ export function activities(life, period) {
       period.worked = true;
       h.cash += wages.pay;
       life.health -= wages.healthCost;
+      if (life.occupation !== '대서 일꾼') life.occupation = '장터 품팔이';
       return activityResults.work;
     }
   };
@@ -64,6 +91,7 @@ export function activities(life, period) {
     locked: h.wrote ? '편지를 이미 건넸다.' : h.literacy < study.requiredLiteracy && '야학 두 차례의 배움이 필요하다.',
     apply() {
       h.cash += letterPay; h.wrote = true;
+      life.occupation = '대서 일꾼';
       return activityResults.letter;
     }
   }, work, h.debt === 0 ? {
@@ -105,11 +133,19 @@ export function billOptions(life) {
 }
 
 export function finishPeriod(life, bill) {
+  if (!life.seen.includes(String(life.year))) life.seen.push(String(life.year));
   if (bill) record(life, bill.apply());
   const h = life.household;
+  let debtNote = '';
   if (life.year === 1929 && h.debt > 0) {
-    const bill = h.guaranteed ? '순이가 보증한 약값' : '연수의 약값';
-    record(life, '그해 장이 끝나도 ' + bill + ' ' + h.debt + '칸은 남아 있었다.');
+    const label = h.guaranteed ? '순이가 보증한 약값' : '연수의 약값';
+    debtNote = '그해 장이 끝나도 ' + label + ' ' + h.debt + '칸은 남아 있었다.';
+    record(life, debtNote);
   }
-  if (h.goal) record(life, '그해의 목표는 ‘' + goals[h.goal] + '’이었다. ' + goalProgress(h));
+  let goalNote = '';
+  if (h.goal) {
+    goalNote = '그해의 목표는 ‘' + goals[h.goal] + '’이었다. ' + goalOutcome(life);
+    record(life, goalNote);
+  }
+  return { debtNote, goalNote };
 }

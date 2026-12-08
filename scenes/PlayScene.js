@@ -28,13 +28,16 @@ export function showCurrentPlay(life, onResult, news = []) {
   text('p', event.story);
   status(life);
   availableChoices(life).forEach(choice => button(choice.label, () => {
-    decide(life, choice);
+    const result = decide(life, choice);
     if (life.death) {
-      onResult(choice.result);
+      onResult(result);
       return;
     }
     page(life, '선택의 결과', choice.label);
-    text('p', choice.result);
+    text('p', result);
+    if (choice.residence || choice.livingWith) {
+      text('p', `거처 · ${life.residence} · 동거 상태 · ${life.livingWith}`, 'context');
+    }
     status(life);
     button('다음 장 넘기기', () => showPlay(life, onResult));
   }, choice.hint));
