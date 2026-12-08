@@ -56,38 +56,6 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    button {
-      min-height: 48px;
-      padding: 10px 40px 10px 16px;
-      border: 1px solid var(--muted);
-      border-radius: 0;
-      background: transparent;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 16px;
-      text-align: left;
-      position: relative;
-      cursor: pointer;
-    }
-    button::after {
-      content: '→';
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-    button.primary {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
-    }
-    button.primary::after {
-      color: var(--gold);
-    }
-    button:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 2px;
-    }
     .lead {
       margin: 18px 0 24px;
       font-family: var(--sans);
@@ -153,20 +121,19 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="./ui.css">
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <p class="kicker">디자인 규칙 시안 · 이미지 파일 미사용</p>
+        <p class="kicker">플레이어 이미지 미리보기</p>
         <h1>플레이어 캐릭터 3안 비교</h1>
       </div>
       <div class="controls" role="group" aria-label="주인공 전환">
-        <button type="button" id="btn-gagyeong" class="primary">가경이 보기</button>
-        <button type="button" id="btn-taeung">태웅이 보기</button>
       </div>
     </header>
-    <p class="lead">사용 색 5가지(#f6f2e8, #203e34, #565e4e, #ceaa67, #8f3b2e) · 3단계 글자 크기(30~32px / 16px / 13px) · 3색 목판화풍 도형</p>
+    <p class="lead">가경이·태웅이 이미지 · 기존 시안 크기 유지 · 이미지를 불러오지 못하면 아래 설명의 기본 도형 표시</p>
 
     <section class="grid" aria-label="캐릭터 시안 목록">
       <article class="card">
@@ -201,7 +168,8 @@
     </section>
   </div>
 
-  <script>
+  <script type="module">
+    import { createButton } from './ui.js';
     const C = {
       paper: '#f6f2e8',
       ink: '#203e34',
@@ -211,6 +179,26 @@
     };
 
     let currentHero = 'gagyeong';
+    const heroImages = {};
+    for (const [hero, file] of [['gagyeong', 'girl'], ['taeung', 'boy']]) {
+      const image = new Image();
+      heroImages[hero] = image;
+      image.onload = () => renderAll(currentHero);
+      image.src = `./assets/images/${file}.png`;
+    }
+
+    function drawHeroImage(canvas, hero) {
+      const image = heroImages[hero];
+      if (!image.complete || !image.naturalWidth) return false;
+      const ctx = canvas.getContext('2d');
+      const scale = Math.min(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+      const width = image.naturalWidth * scale;
+      const height = image.naturalHeight * scale;
+      ctx.fillStyle = C.paper;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+      return true;
+    }
 
     function poly(ctx, pts, fill, stroke, width = 2) {
       ctx.beginPath();
@@ -244,6 +232,7 @@
     // 1안: 목판화 반신상
     function drawDraft1(hero) {
       const canvas = document.getElementById('draft1');
+      if (drawHeroImage(canvas, hero)) return;
       const ctx = canvas.getContext('2d');
       const W = 480, H = 600;
       ctx.fillStyle = C.ink;
@@ -340,6 +329,7 @@
     // 2안: 논두렁 전신 실루엣
     function drawDraft2(hero) {
       const canvas = document.getElementById('draft2');
+      if (drawHeroImage(canvas, hero)) return;
       const ctx = canvas.getContext('2d');
       const W = 480, H = 600;
       ctx.fillStyle = C.paper;
@@ -421,6 +411,7 @@
     // 3안: 장서표 원형 인장
     function drawDraft3(hero) {
       const canvas = document.getElementById('draft3');
+      if (drawHeroImage(canvas, hero)) return;
       const ctx = canvas.getContext('2d');
       const W = 480, H = 600;
       ctx.fillStyle = C.paper;
@@ -489,15 +480,18 @@
 
     function renderAll(hero) {
       currentHero = hero;
-      document.getElementById('btn-gagyeong').className = hero === 'gagyeong' ? 'primary' : '';
-      document.getElementById('btn-taeung').className = hero === 'taeung' ? 'primary' : '';
+      document.getElementById('btn-gagyeong').setAttribute('aria-pressed', hero === 'gagyeong');
+      document.getElementById('btn-taeung').setAttribute('aria-pressed', hero === 'taeung');
       drawDraft1(hero);
       drawDraft2(hero);
       drawDraft3(hero);
     }
 
-    document.getElementById('btn-gagyeong').onclick = () => renderAll('gagyeong');
-    document.getElementById('btn-taeung').onclick = () => renderAll('taeung');
+    for (const [hero, name] of [['gagyeong', '가경이'], ['taeung', '태웅이']]) {
+      const item = createButton(name + ' 보기', () => renderAll(hero));
+      item.id = 'btn-' + hero;
+      document.querySelector('.controls').append(item);
+    }
     renderAll('gagyeong');
   </script>
 </body>

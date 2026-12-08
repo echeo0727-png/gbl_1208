@@ -134,6 +134,7 @@ export function billOptions(life) {
 
 export function finishPeriod(life, bill) {
   if (!life.seen.includes(String(life.year))) life.seen.push(String(life.year));
+  life.currentStep = '';
   if (bill) record(life, bill.apply());
   const h = life.household;
   let debtNote = '';

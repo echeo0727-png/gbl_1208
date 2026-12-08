@@ -2,23 +2,27 @@ import { periods } from '../planning.js';
 import { showPlanning } from './planning.js';
 import { stage, currentEvent, availableChoices, decide, advance } from '../story.js';
 import { page, text, button } from '../view.js';
+import { playSound } from '../audio.js';
+import { personalSummary } from '../personalState.js';
 
 function status(life) {
   const trust = ['서먹함', '알고 지냄', '믿고 의지함', '속마음을 나눔'][Math.min(life.relationships.suni.trust, 3)];
   text('p', '남은 쌀 ' + life.rice + '되 · 순이와의 관계 ' + trust, 'context');
+  if (life.personal.career || life.personal.love.status !== 'unmet') text('p', personalSummary(life), 'context');
 }
 
-export function showPlay(life, onResult) {
+export function showPlay(life, onResult, sound = 'pageTurn') {
   const news = advance(life);
   if (life.death) {
     onResult();
     return;
   }
+  playSound(sound, { varyPitch: sound === 'pageTurn' });
   showCurrentPlay(life, onResult, news);
 }
 
 export function showCurrentPlay(life, onResult, news = []) {
-  if (periods[life.year]) {
+  if (periods[life.currentStep || life.year] && !life.seen.includes(String(life.year))) {
     showPlanning(life, news, () => showPlay(life, onResult));
     return;
   }

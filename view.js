@@ -2,6 +2,7 @@ import { aging, birthYear } from './config.js';
 import { difficultyAt } from './stageData.js';
 import { stage } from './story.js';
 import { drawCover } from './cover.js';
+import { createButton } from './ui.js';
 
 const $ = id => document.getElementById(id);
 
@@ -33,19 +34,11 @@ export function page(life, chapter, title) {
 }
 
 export function button(label, action, hint) {
-  const item = document.createElement('button');
-  item.type = 'button';
-  item.textContent = label;
-  if (hint) {
-    const small = document.createElement('small');
-    small.textContent = hint;
-    item.append(small);
-  } else item.className = 'primary';
-  item.onclick = () => {
+  const item = createButton(label, () => {
     action();
     $('heading').focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  };
+  }, { hint, primary: !hint });
   $('actions').append(item);
   return item;
 }

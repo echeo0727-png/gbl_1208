@@ -55,7 +55,8 @@ export function currentEvent(life) {
 }
 
 export function availableChoices(life) {
-  return currentEvent(life).choices.filter(choice => !choice.when || choice.when(life));
+  return currentEvent(life).choices.filter(choice => !choice.when || choice.when(life))
+    .map(choice => ({ ...choice, label: typeof choice.label === 'function' ? choice.label(life) : choice.label }));
 }
 
 export function decide(life, choice) {
@@ -74,8 +75,9 @@ export function decide(life, choice) {
   if (choice.schedule) life.scheduledFollowUp = choice.schedule;
   if (choice.residence) life.residence = choice.residence;
   if (choice.livingWith) life.livingWith = choice.livingWith;
+  const result = choice.apply ? choice.apply(life) : choice.result;
   const extra = choice.reaction ? choice.reaction(life) : '';
-  const resultText = extra ? choice.result + ' ' + extra : choice.result;
+  const resultText = extra ? result + ' ' + extra : result;
   record(life, resultText, event, choice.id);
   if (choice.death && life.health <= 0) life.death = choice.death;
   else if (life.year === 1950 && life.health <= 0) life.death = '피란 중 악화된 폐렴';

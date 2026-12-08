@@ -1,0 +1,43 @@
+.ui-button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #565e4e;
+  border-radius: 0;
+  padding: 12px 48px 12px 17px;
+  position: relative;
+  text-align: left;
+  font: 16px/1.65 "AppleMyungjo", "Batang", serif;
+  color: #203e34;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  overflow-wrap: anywhere;
+}
+.ui-button::after { content: '→'; position: absolute; right: 17px; top: 50%; transform: translateY(-50%); }
+.ui-button.primary { background: #203e34; color: #f6f2e8; border-color: #203e34; }
+.ui-button.primary::after { color: #ceaa67; }
+.ui-button:hover:not(:disabled) { border-color: #203e34; }
+.ui-button.primary:hover:not(:disabled) { color: #ceaa67; }
+.ui-button:focus-visible { outline: 3px solid #ceaa67; outline-offset: 2px; }
+.ui-button[aria-pressed="true"] { border-color: #203e34; box-shadow: inset 3px 0 #203e34; }
+.ui-button small { display: block; color: #565e4e; font: 13px/1.45 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-top: 3px; }
+.ui-button.primary small { color: #f6f2e8; }
+.ui-button:disabled { color: #565e4e; background: transparent; border-color: #565e4e; border-style: dashed; cursor: default; }
+.ui-button:disabled::after { color: #565e4e; }
+.ui-popup {
+  box-sizing: border-box;
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid #565e4e;
+  border-radius: 0;
+  color: #203e34;
+  background: #f6f2e8;
+  font: 16px/1.65 "AppleMyungjo", "Batang", serif;
+  overflow-wrap: anywhere;
+}
+.ui-popup::backdrop { background: rgb(32 62 52 / 48%); }
+.ui-popup h2 { margin: 0 0 16px; font-size: 30px; line-height: 1.35; }
+.ui-popup p { margin: 0 0 24px; white-space: pre-wrap; }

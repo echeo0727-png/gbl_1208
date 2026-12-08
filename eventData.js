@@ -1,3 +1,6 @@
+import { personalEvents, personalSchedule } from './personalEvents.js';
+import { siblingMemory } from './personalState.js';
+
 export const birth = {
   title: '논두렁 너머의 첫 울음',
   paragraphs: [
@@ -21,6 +24,7 @@ export const history = [
 const taughtTogether = life => life.records.some(r => r.event === '1921' && r.choice === 'lessons');
 
 export const events = {
+  ...personalEvents,
   1916: {
     title: '장날 아침의 두 약속',
     story: '어머니는 장터에서 빈 광주리를 거두면 쌀 두 되를 준다고 했다. 길을 나서려는데 소꿉친구 순이가 찾아왔다. 밤새 새어 든 빗물에 순이네 볏짚이 젖었다. 장터와 순이네 집은 반대 방향이다.',
@@ -156,9 +160,9 @@ export const events = {
     title: '겨울 문턱의 아랫목',
     story(life) {
       if (life.livingWith === '가족과 함께') {
-        return `피란 뒤 자리 잡은 ${life.residence}에서 식구들과 함께 살아왔다. 예순다섯이 되던 해, 예전처럼 오래 걷기 어려워지자 함께 사는 동생이 큰방 아랫목을 내주겠다고 한다.`;
+        return `피란 뒤 자리 잡은 ${life.residence}에서 식구들과 함께 살아왔다. 예순다섯이 되던 해, 예전처럼 오래 걷기 어려워지자 함께 사는 동생이 큰방 아랫목을 내주겠다고 한다. ${siblingMemory(life)}`;
       }
-      return `피란길에 식구들과 떨어져 ${life.residence}에서 지내 왔다. 예순다섯이 되던 해, 예전처럼 오래 걷기 어려워지자 소식을 들은 동생이 찾아와 겨울 동안 함께 살자고 한다.`;
+      return `피란길에 식구들과 떨어져 ${life.residence}에서 지내 왔다. 예순다섯이 되던 해, 예전처럼 오래 걷기 어려워지자 소식을 들은 동생이 찾아와 겨울 동안 함께 살자고 한다. ${siblingMemory(life)}`;
     },
     choices: [
       { id: 'stayTogether', label: '식구들과 한솥밥을 이어 간다', hint: '함께 살아온 거처에서 돌봄을 나눈다.',
@@ -177,7 +181,11 @@ export const events = {
   }
 };
 
+// 노년에 직접 들은 동생의 기억도 선택과 함께 전기에 남긴다.
+for (const choice of events[1973].choices) choice.reaction = siblingMemory;
+
 export const eventSchedule = [
+  ...personalSchedule,
   { id: '1916', year: 1916, priority: 3 },
   { id: '1919', year: 1919, priority: 3 },
   { id: '1921', year: 1921, priority: 3 },

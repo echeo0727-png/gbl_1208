@@ -6,6 +6,7 @@ import { periods } from './activityData.js';
 import { page, text, button } from './view.js';
 import { showCurrentPlay, showPlay } from './scenes/PlayScene.js';
 import { showResult } from './scenes/ResultScene.js';
+import { initAudioControls } from './audio.js';
 
 function startGame(name) {
   const life = newDebugLife(location.search) ?? newLife(name);
@@ -22,7 +23,8 @@ function startGame(name) {
     }
     return;
   }
-  showStart(life, () => showPlay(life, finishGame));
+  showStart(life, () => showPlay(life, finishGame, 'bookOpen'));
 }
 
+initAudioControls();
 startGame();
