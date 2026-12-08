@@ -65,3 +65,10 @@ button small { display: block; color: var(--muted); line-height: 1.45; margin-to
   h1 { margin-bottom: 16px; }
   .actions { margin-top: 20px; padding-top: 16px; }
 }
+
+.planning .kicker { color: var(--ink); }
+.planning .goal-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font: .9rem/1.6 sans-serif; }
+.goal-picker select { padding: 6px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); font: inherit; }
+.planning .goal-progress { font-size: .9rem; color: var(--muted); }
+.planning button:disabled { color: var(--muted); border-style: dashed; cursor: default; }
+.planning button:disabled::after { content: ''; }

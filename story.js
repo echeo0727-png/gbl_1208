@@ -1,6 +1,6 @@
-// 재산은 집에 남은 쌀의 되 수로 표현한다.
+import { newHousehold } from './planning.js';
 export function newLife(name = '') {
-  return { name, year: 1908, rice: 2, trust: 1, health: 2, records: [], death: '' };
+  return { name, year: 1908, rice: 2, trust: 1, health: 2, household: newHousehold(), records: [], death: '' };
 }
 
 export const birth = {
@@ -53,7 +53,7 @@ const events = {
     story: '예전에 광주리를 돌려주었던 쌀가게에서 심부름을 맡긴다. 일을 마치면 품삯을 받을 수 있다. 길 건너에서는 만세를 부르다 흩어진 이들이 서로를 찾고 있다.',
     choices: [
       { id: 'deliver', label: '가게의 쌀자루를 나른다', hint: '해가 질 때까지 일하면 쌀 두 되가 남는다.', rice: 2, health: -1,
-        result: '가게 문이 닫힐 때까지 쌀자루를 날랐다. 두 되가 식구들의 저녁이 되었고, 며칠 동안 어깨를 들기 어려웠다.' },
+        result: '가게 문이 닫힐 때까지 쌀자루를 날랐다. 품삯으로 받은 쌀 두 되를 집의 쌀독에 부었다. 며칠 동안 어깨를 들기 어려웠다.' },
       { id: 'relief', label: '쌀 한 되를 내어 부상자들의 죽을 쑨다', hint: '품삯을 놓치고 집의 쌀을 쓴다.', rice: -1, trust: 1,
         result: '만세운동에서 다친 이들에게 죽을 나누었다. 솥을 걷으러 온 순이가 그 곁에 앉아 마지막 그릇까지 닦았다.' }
     ]
@@ -146,5 +146,5 @@ export function advance(life) {
     }
     return;
   }
-  life.year = [1916, 1919, 1921, 1937, 1950, 1973].find(year => year > life.year);
+  life.year = [1916, 1919, 1921, 1926, 1929, 1937, 1950, 1973].find(year => year > life.year);
 }

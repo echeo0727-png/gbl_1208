@@ -1,3 +1,5 @@
+import { periods } from '../planning.js';
+import { showPlanning } from './planning.js';
 import { stage, currentEvent, availableChoices, decide, advance, newsBetween } from '../story.js';
 import { page, text, button } from '../view.js';
 
@@ -11,6 +13,10 @@ export function showPlay(life, onResult) {
   advance(life);
   if (life.death) {
     onResult();
+    return;
+  }
+  if (periods[life.year]) {
+    showPlanning(life, newsBetween(previous, life.year), () => showPlay(life, onResult));
     return;
   }
   const event = currentEvent(life);

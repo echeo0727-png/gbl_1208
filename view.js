@@ -8,10 +8,12 @@ export function text(tag, value, className) {
   element.textContent = value;
   if (className) element.className = className;
   $('passage').append(element);
+  return element;
 }
 
 export function page(life, chapter, title) {
   $('protagonist').textContent = life.name ? life.name + ' · ' : '';
+  document.querySelector('.page').classList.remove('planning');
   $('chapter').textContent = chapter;
   $('heading').textContent = title;
   $('year').textContent = life.year;
@@ -38,4 +40,5 @@ export function button(label, action, hint) {
     window.scrollTo(0, 0);
   };
   $('actions').append(item);
+  return item;
 }
