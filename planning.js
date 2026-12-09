@@ -133,6 +133,7 @@ export function billOptions(life) {
 }
 
 export function finishPeriod(life, bill) {
+  delete life.planningPeriod;
   if (!life.seen.includes(String(life.year))) life.seen.push(String(life.year));
   life.currentStep = '';
   if (bill) record(life, bill.apply());

@@ -287,3 +287,15 @@
 - 요청 요약: 새로 명세화한 개인 사건 7개의 게임 반영 범위 검토.
 - 수정한 파일: prompt.txt, work-log.md
 - 판단 근거: 현재 진로·연인·혼인 상태가 없어 선행 장면과 관계 상태를 추가해야 하고 같은 연도 생활 계획의 재진입도 방지해야 한다. AGENTS.md의 큰 수정 전 허락 규칙에 따라 구체적인 적용 범위를 제시하고 코드 변경은 보류한다.
+
+## 2026-12-09 12:48:18 KST
+
+- 요청 요약: 원스토어 웹게임 SDK 연동 상태 점검.
+- 수정한 파일: prompt.txt, work-log.md
+- 판단 근거: 진입 HTML과 게임 모듈에 SDK 로딩·초기화·생명주기 처리가 없음을 확인했다. 광고·결제는 현 명세에 없고 서버 설정·앱 실기기 동작은 미확인으로 구분했으며 게임 코드는 변경하지 않았다.
+
+## 2026-12-09 12:52:15 KST
+
+- 요청 요약: 원스토어 SDK 기본 연동 범위를 명세에 반영하고 초기화·로딩·시작 및 생명주기 구현.
+- 수정한 파일: spec.md, tasks.md, index.html, boot.js, onestore.js, save.js, game.js, audio.js, cover.js, style.css, planning.js, scenes/planning.js, tests/onestore.test.mjs, tests/audio-lifecycle.test.mjs, tests/personal-ui.test.mjs, prompt.txt, work-log.md
+- 판단 근거: 공식 v1.2.0과 스킬 샘플 순서를 적용하고 SDK·게임 모듈 준비 경쟁을 막았다. 사용자별 동기 로컬 저장에 생활 계획 상태를 포함해 중복 행동을 방지했다. node --test tests/*.test.mjs 24개 통과; Live Server 시각 검증·원스토어 실기기·서버 헤더 검증은 미실시로 작업 목록에 남겼다.

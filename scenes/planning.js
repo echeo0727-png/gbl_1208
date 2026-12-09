@@ -15,7 +15,7 @@ function nextBillAdvice(h) {
 
 export function showPlanning(life, news, next) {
   const chapter = periods[life.year];
-  const period = beginPeriod(life.year);
+  const period = life.planningPeriod ??= beginPeriod(life.year);
   const h = life.household;
   function render(note = '') {
     const settling = !period.remaining;

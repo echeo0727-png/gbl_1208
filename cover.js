@@ -3,6 +3,16 @@ const canvas = document.querySelector('#print');
 const ctx = canvas.getContext('2d');
 const ink = '#203e34', gold = '#ceaa67', paper = '#f6f2e8';
 let scene;
+let phaserGame;
+let suspended = false;
+
+export function pauseCover(paused) {
+  suspended = paused;
+  if (phaserGame) {
+    if (paused) phaserGame.loop.sleep();
+    else phaserGame.loop.wake();
+  }
+}
 
 function path(points, fill, stroke = gold, width = 1) {
   ctx.beginPath();
@@ -88,7 +98,7 @@ export function drawCover(year) {
 
 function mountScene() {
   if (!window.Phaser) return;
-  new Phaser.Game({
+  phaserGame = new Phaser.Game({
     type: Phaser.CANVAS, parent: 'landscape', width: canvas.width, height: canvas.height,
     backgroundColor: ink, banner: false, audio: { noAudio: true }, fps: { target: 24 },
     scene: {
@@ -96,6 +106,7 @@ function mountScene() {
         scene = this;
         this.textures.addCanvas('field', canvas);
         this.add.image(0, 0, 'field').setOrigin(0);
+        if (suspended) this.game.loop.sleep();
       }
     }
   });

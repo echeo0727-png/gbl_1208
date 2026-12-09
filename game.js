@@ -7,10 +7,19 @@ import { page, text, button } from './view.js';
 import { showCurrentPlay, showPlay } from './scenes/PlayScene.js';
 import { showResult } from './scenes/ResultScene.js';
 import { initAudioControls } from './audio.js';
+import { loadProgress, trackLife } from './save.js';
 
-function startGame(name) {
-  const life = newDebugLife(location.search) ?? newLife(name);
+function startGame(name, saved) {
+  const life = saved ?? newDebugLife(location.search) ?? newLife(name);
+  trackLife(life);
   const finishGame = finalAction => showResult(life, () => startGame(life.name), finalAction);
+  if (saved) {
+    if (life.death) finishGame();
+    else if (life.year === 1908) showStart(life, () => showPlay(life, finishGame));
+    else if (life.currentStep) showCurrentPlay(life, finishGame);
+    else showPlay(life, finishGame);
+    return;
+  }
   if (life.debugStage) {
     const news = history.filter(([year]) => year === life.year)
       .map(([year, message]) => year + '년 · ' + message);
@@ -26,5 +35,7 @@ function startGame(name) {
   showStart(life, () => showPlay(life, finishGame, 'bookOpen'));
 }
 
-initAudioControls();
-startGame();
+export function start() {
+  initAudioControls();
+  startGame(undefined, newDebugLife(location.search) ? null : loadProgress());
+}

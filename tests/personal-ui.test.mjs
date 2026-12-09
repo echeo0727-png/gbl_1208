@@ -36,7 +36,8 @@ function click(label) {
 }
 
 test('Actual game UI reaches the new stories, biography, and same-character restart',async()=>{
-  await import('../game.js');
+  const game = await import('../game.js');
+  game.start();
   click('태웅이로 시작');
   click('어머니와 장터'); click('다음 장');
   click('쌀 한 되를 내어 부상자'); click('다음 장');
@@ -67,4 +68,40 @@ test('Actual game UI reaches the new stories, biography, and same-character rest
   assert.equal(elements.heading.textContent,'장날 아침의 두 약속');
   assert(!elements.passage.textContent.includes('혼인'));
   assert(!elements.passage.textContent.includes('진로'));
+});
+
+test('Saved planning resumes with spent turns, then advances without repeating settlement', async () => {
+  const { newLife } = await import('../state.js');
+  const { beginPeriod } = await import('../planning.js');
+  const { setPlayer, trackLife, saveProgress, loadProgress } = await import('../save.js');
+  const { start } = await import('../game.js');
+  const storage = new Map();
+  globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
+  const life = newLife('가경이');
+  life.year = 1926;
+  life.currentStep = '1926';
+  life.seen = ['1916', '1919', '1921', '1924', 'firstLove1925'];
+  life.planningPeriod = beginPeriod(1926);
+  setPlayer('ui-player'); trackLife(life); saveProgress();
+  start();
+  click('장터에서 품일');
+  saveProgress();
+  const afterWork = loadProgress();
+  assert.equal(afterWork.planningPeriod.remaining, 2);
+  start();
+  assert(elements.chapter.textContent.includes('남은 행동 2회'));
+  assert(elements.actions.children.find(b => b.textContent.startsWith('장터에서 품일')).disabled);
+  click('남은 시간'); click('상환을 미루기');
+  saveProgress();
+  assert.equal(loadProgress().planningPeriod, undefined);
+  start(); saveProgress();
+  assert.notEqual(loadProgress().currentStep, '1926');
+  assert.equal(loadProgress().household.cash, afterWork.household.cash);
+  const dead = loadProgress(); dead.death = '테스트 사인';
+  trackLife(dead); saveProgress(); start();
+  assert.equal(elements.heading.textContent, '마지막 장을 덮으며');
+  click('나의 전기 읽기'); click('다시 하기'); saveProgress();
+  assert.equal(loadProgress().year, 1908);
+  assert.equal(loadProgress().name, '가경이');
+  setPlayer(null);
 });

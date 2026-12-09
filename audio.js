@@ -10,6 +10,20 @@ music.loop = true;
 music.volume = 0.3;
 music.preload = 'none';
 let soundEnabled = true;
+let paused = false;
+let silent = false;
+let interacted = false;
+
+export function setAudioState(isPaused, ringerSilent) {
+  paused = isPaused;
+  if (typeof ringerSilent === 'boolean') silent = ringerSilent;
+  if (paused || silent || !soundEnabled) {
+    music.pause();
+    if (currentSound) currentSound.pause();
+  } else if (interacted && music.paused) {
+    music.play().catch(() => {});
+  }
+}
 
 for (const sound of Object.values(sounds)) {
   sound.preload = 'auto';
@@ -19,7 +33,7 @@ for (const sound of Object.values(sounds)) {
 let currentSound;
 
 export function playSound(name, { varyPitch = false } = {}) {
-  if (!soundEnabled) return;
+  if (!soundEnabled || paused || silent) return;
   const sound = sounds[name];
   if (currentSound) currentSound.pause();
   sound.currentTime = 0;
@@ -36,7 +50,7 @@ export function initAudioControls() {
   const toggle = createButton('소리 끄기', () => {
     soundEnabled = !soundEnabled;
     toggle.textContent = soundEnabled ? '소리 끄기' : '소리 켜기';
-    if (soundEnabled) {
+    if (soundEnabled && !paused && !silent) {
       music.play().catch(() => {});
     } else {
       music.pause();
@@ -48,6 +62,7 @@ export function initAudioControls() {
   document.body.classList.add('has-sound-control');
   // 터치로 발생한 클릭과 키보드로 누른 버튼도 같은 시작 경로를 사용한다.
   document.addEventListener('click', () => {
-    if (soundEnabled && music.paused) music.play().catch(() => {});
+    interacted = true;
+    if (soundEnabled && !paused && !silent && music.paused) music.play().catch(() => {});
   }, { once: true });
 }
