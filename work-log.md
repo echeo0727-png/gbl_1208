@@ -299,3 +299,15 @@
 - 요청 요약: 원스토어 SDK 기본 연동 범위를 명세에 반영하고 초기화·로딩·시작 및 생명주기 구현.
 - 수정한 파일: spec.md, tasks.md, index.html, boot.js, onestore.js, save.js, game.js, audio.js, cover.js, style.css, planning.js, scenes/planning.js, tests/onestore.test.mjs, tests/audio-lifecycle.test.mjs, tests/personal-ui.test.mjs, prompt.txt, work-log.md
 - 판단 근거: 공식 v1.2.0과 스킬 샘플 순서를 적용하고 SDK·게임 모듈 준비 경쟁을 막았다. 사용자별 동기 로컬 저장에 생활 계획 상태를 포함해 중복 행동을 방지했다. node --test tests/*.test.mjs 24개 통과; Live Server 시각 검증·원스토어 실기기·서버 헤더 검증은 미실시로 작업 목록에 남겼다.
+
+## 2026-12-09 12:53:27 KST
+
+- 요청 요약: 출시 명세 기준 SDK 연동 변경 전 수정안 제시.
+- 수정한 파일: prompt.txt, work-log.md
+- 판단 근거: 기존 boot.js의 SDK 선행 로딩과 onestore.js의 초기화·진행률·생명주기를 확인했다. 요청에 따라 index.html 최상위로 SDK 로딩을 옮기는 최소 변경안을 제시하며 게임 코드 수정은 아직 진행하지 않는다.
+
+## 2026-12-09 12:57:04 KST
+
+- 요청 요약: 승인된 SDK 최상위 로딩 변경안 적용.
+- 수정한 파일: index.html, boot.js, tests/entry-loading.test.mjs, tasks.md, prompt.txt, work-log.md
+- 판단 근거: index.html에서 공식 SDK 로딩을 먼저 기다린 뒤 boot(sdk)를 호출하도록 옮겼다. 기존 초기화 err 우회·진행률·시작·생명주기는 유지했으며 진입 코드와 기존 회귀 테스트 총 27개가 통과했다. 실제 GitHub Pages·Live Server·원스토어 앱 검증은 미실시다.

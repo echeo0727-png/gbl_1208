@@ -7,7 +7,22 @@
   <title>생의 갈피</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./ui.css">
-  <script type="module" src="./boot.js"></script>
+  <script type="module">
+    let sdk;
+    try {
+      const { createSDK } = await import('https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js');
+      sdk = createSDK();
+    } catch (error) {
+      console.warn('원스토어 SDK를 불러오지 못했습니다.', error);
+    }
+    try {
+      const { boot } = await import('./boot.js');
+      await boot(sdk);
+    } catch (error) {
+      console.error('게임 로딩 실패', error);
+      document.getElementById('boot-message').textContent = '책을 불러오지 못했습니다. 연결을 확인하고 다시 열어 주세요.';
+    }
+  </script>
 </head>
 <body>
   <div id="boot" role="status"><p id="boot-message">책을 준비하고 있습니다.</p></div>

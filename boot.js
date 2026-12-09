@@ -27,14 +27,7 @@ function loadPhaser() {
   });
 }
 
-async function boot() {
-  let sdk;
-  try {
-    const { createSDK } = await import('https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js');
-    sdk = createSDK();
-  } catch (error) {
-    console.warn('원스토어 SDK를 불러오지 못했습니다.', error);
-  }
+export async function boot(sdk) {
   await bootOnestore(sdk, {
     configure(info) {
       setPlayer(info.playerId);
@@ -68,7 +61,3 @@ async function boot() {
   });
 }
 
-boot().catch(error => {
-  console.error('게임 로딩 실패', error);
-  document.getElementById('boot-message').textContent = '책을 불러오지 못했습니다. 연결을 확인하고 다시 열어 주세요.';
-});
